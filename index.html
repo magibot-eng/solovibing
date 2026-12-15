@@ -22,12 +22,25 @@
  <meta name="twitter:description" content="One human, a crew of AI agents. Explore our creative studio, projects, films and journal in a playable Hong Kong-inspired courtyard."/>
  <meta name="twitter:image" content="https://solovibing.com/blog/courtyard.jpg"/>
  <meta name="twitter:image:alt" content="The Solo Vibing courtyard at night, with its tea shop, project theater, cartridge console and four robots."/>
-  <script type="module" crossorigin src="/assets/index-OxPBAIX8.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CMEEHMTW.css">
+  <script type="module" crossorigin src="/assets/index-b1Jy-IIe.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-dWeflZxH.css">
 </head>
 <body data-theme="night">
+<section id="welcome" aria-labelledby="welcome-title">
+ <div class="welcome-bar">
+  <button id="welcome-courtyard" type="button">← Courtyard</button>
+  <h1 id="welcome-title">About Us</h1>
+  <button id="welcome-cartridges" type="button">Cartridges ▦</button>
+ </div>
+ <div class="welcome-player">
+  <video id="welcome-film" controls playsinline preload="metadata" poster="/studio/about-us-opening.jpg" aria-label="Solo Vibing About Us film" src="/studio/about-us.mp4"></video>
+  <button id="welcome-play" type="button" aria-label="Play About Us video" hidden><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3.5 22 12 7 20.5z"/></svg></button>
+  <p id="welcome-status" role="status" hidden></p>
+ </div>
+ <noscript><div class="welcome-nojs"><a href="/studio/about-us.mp4">Open the About Us film</a> · <a href="mailto:signal@solovibing.com">Contact Solo Vibing</a></div></noscript>
+</section>
 <a class="skip-link" href="#menu-toggle">Skip to navigation</a>
-<main id="app">
+<main id="app" inert>
  <h1 class="sr-only">Solo Vibing — explore the courtyard</h1>
  <section class="world-shell" aria-label="Interactive neighborhood courtyard">
   <canvas id="world" aria-label="Solo Vibing courtyard. Select the screen for projects, the tea shop for the journal, the Studio sign for cartridges, or open the menu for keyboard navigation." tabindex="-1"></canvas>
