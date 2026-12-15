@@ -22,28 +22,15 @@
  <meta name="twitter:description" content="One human, a crew of AI agents. Explore our creative studio, projects, films and journal in a playable Hong Kong-inspired courtyard."/>
  <meta name="twitter:image" content="https://solovibing.com/blog/courtyard.jpg"/>
  <meta name="twitter:image:alt" content="The Solo Vibing courtyard at night, with its tea shop, project theater, cartridge console and four robots."/>
-  <script type="module" crossorigin src="/assets/index-b1Jy-IIe.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-dWeflZxH.css">
+  <script type="module" crossorigin src="/assets/index-B1sBJzj_.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CMEEHMTW.css">
 </head>
 <body data-theme="night">
-<section id="welcome" aria-labelledby="welcome-title">
- <div class="welcome-bar">
-  <button id="welcome-courtyard" type="button">← Courtyard</button>
-  <h1 id="welcome-title">About Us</h1>
-  <button id="welcome-cartridges" type="button">Cartridges ▦</button>
- </div>
- <div class="welcome-player">
-  <video id="welcome-film" controls playsinline preload="metadata" poster="/studio/about-us-opening.jpg" aria-label="Solo Vibing About Us film" src="/studio/about-us.mp4"></video>
-  <button id="welcome-play" type="button" aria-label="Play About Us video" hidden><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3.5 22 12 7 20.5z"/></svg></button>
-  <p id="welcome-status" role="status" hidden></p>
- </div>
- <noscript><div class="welcome-nojs"><a href="/studio/about-us.mp4">Open the About Us film</a> · <a href="mailto:signal@solovibing.com">Contact Solo Vibing</a></div></noscript>
-</section>
 <a class="skip-link" href="#menu-toggle">Skip to navigation</a>
-<main id="app" inert>
+<main id="app">
  <h1 class="sr-only">Solo Vibing — explore the courtyard</h1>
  <section class="world-shell" aria-label="Interactive neighborhood courtyard">
-  <canvas id="world" aria-label="Solo Vibing courtyard. Select the screen for projects, the tea shop for the journal, the Studio sign for cartridges, or open the menu for keyboard navigation." tabindex="-1"></canvas>
+  <canvas id="world" aria-label="Solo Vibing courtyard. Select the cinema screen for the About Us film, the tea shop for the journal, the Studio sign for cartridges, or open the menu for keyboard navigation." tabindex="-1"></canvas>
   <button id="console-select" class="console-select" aria-label="Select a cartridge" aria-haspopup="dialog" aria-controls="cartridge-browser" hidden>Select</button>
   <button id="scene-theme" class="scene-affordance" aria-label="Switch to light" aria-pressed="true" hidden>Light / Dark</button><button id="scene-floor" class="scene-affordance" aria-label="Le · toggle courtyard floor rhythm" aria-pressed="false" hidden>Le</button><p id="screen-transcript" class="sr-only"></p>
 
@@ -64,6 +51,7 @@
  <nav id="navigation" popover aria-label="Explore Solo Vibing">
   <p class="menu-name">Solo Vibing</p>
   <button data-panel="projects">Work <span aria-hidden="true">↗</span></button>
+  <button id="about-film-menu">About Us <span aria-hidden="true">↗</span></button>
   <button id="tea-menu">Journal <span aria-hidden="true">↗</span></button>
   <button data-panel="contact">Contact <span aria-hidden="true">↗</span></button>
   <div class="menu-settings"><button id="arie-help">Help &amp; contact</button><button id="help">How to explore</button><button id="game-menu" aria-label="You xi sign · play Lava">遊戲 · Lava</button><button id="collection-entry" hidden>Finds</button></div>
