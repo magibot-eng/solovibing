@@ -1,0 +1,101 @@
+@font-face{font-family:Brush;src:url(./letter.woff) format("woff");font-display:swap}
+@font-face{font-family:Blind;src:url(./blind.woff) format("woff");font-display:swap}
+@font-face{font-family:Ink;src:url(./iansui.woff) format("woff");font-display:swap}
+@font-face{font-family:Ticket;src:url(./ticket.woff) format("woff");font-display:swap}
+body.tram-landing-visible{overflow:auto;background:#051810;color:#fff0c9}
+#tram-landing[hidden],body.tram-landing-visible>main,body.tram-landing-visible>canvas,body.tram-landing-visible>aside,body.tram-landing-visible:after{display:none!important}
+#tram-landing{--cream:#fff1c2;--amber:#ffad35;--jade:#007049;--deep:#003d2b;font:normal 20px Ticket,sans-serif}
+.screen{position:relative;isolation:isolate;height:100svh;min-height:490px;overflow:hidden;color:var(--cream)}
+.view{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;z-index:-3}
+.screen:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 52% 46%,transparent 42%,#09080030 76%,#0809068a),linear-gradient(#12080344,transparent 36%,transparent 60%,#0a0a05b0 100%)}
+.paint{position:absolute;left:50%;top:3%;transform:translateX(-50%);display:grid;place-items:center;width:max-content;text-align:center;filter:drop-shadow(0 .4vh .22vh #1309009c)}
+.screen h1{font:normal clamp(51px,min(8.1vw,12.2vh),158px)/1 Brush;letter-spacing:-.043em;margin:0;color:var(--cream);text-shadow:0 .018em #9e4a13,0 .037em #76330e,0 .055em #311b0e;white-space:nowrap;-webkit-text-stroke:.021em #3a1b0b;paint-order:stroke fill}
+.paint h1 span:last-child{color:#ffb63a}
+.zh{display:flex;gap:.33em;align-items:center;font:normal clamp(25px,min(3.72vw,5.5vh),65px)/1 Ink;color:var(--cream);-webkit-text-stroke:.048em currentColor;text-shadow:0 2px 3px #111;letter-spacing:.13em}
+.zh:before,.zh:after{content:"";height:.14em;width:1.73em;border-block:.052em solid var(--amber);transform:skew(-25deg)}
+.destinations{position:absolute;left:50%;bottom:9.1%;transform:translateX(-50%);display:flex;width:min(91vw,930px);padding:14px;gap:14px;background:linear-gradient(160deg,#00875a 0%,#006342 55%,#00432c);border:1px solid #d4a75f;box-shadow:0 3px 0 #674321,0 7px 0 #012719,0 15px 22px #0008,inset 0 2px #48b682,inset 0 0 0 5px #004b34,inset 0 0 0 6px #c0964b;border-radius:5px}
+#tram-landing button{position:relative;display:flex;align-items:stretch;justify-content:center;flex:1 1 0;min-width:0;min-height:104px;background:linear-gradient(#070903 0%,#181b11 25%,#1d1d12 52%,#10130e 83%,#050600);color:var(--cream);margin:0;padding:0;border-radius:0;border:1px solid #cd9c56;box-shadow:0 1px 0 #83b387,inset 0 0 0 3px #070704,inset 0 6px 10px #0008;cursor:pointer;font-weight:normal}
+#tram-landing button:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#fff2c509 0px,#fff2c509 1px,transparent 1px,transparent 3px)}
+.bound,.stops{display:flex;justify-content:center;align-items:center;flex-direction:column;gap:6px}
+.bound{flex:0 0 31%;color:var(--amber);background:#0003;border-right:1px solid #aa844872;font:normal clamp(18px,1.95vw,26px)/1 Blind;letter-spacing:.023em;text-transform:uppercase}
+.bound i{width:46px;height:15px;background:currentColor;clip-path:polygon(0 36%,71% 36%,71% 0,100% 50%,71% 100%,71% 64%,0 64%)}
+[data-tram-route=west] .bound{order:2;border-left:1px solid #aa844872;border-right:0}
+[data-tram-route=west] .bound i{transform:scaleX(-1)}
+.stops{flex:1;gap:2px;padding:7px 0}
+.stops [lang]{font:normal 45px/1.04 Ink;-webkit-text-stroke:1.4px currentColor;letter-spacing:.075em}
+.latin{font:normal clamp(16px,1.9vw,23px)/1.1 Ticket;letter-spacing:.005em;white-space:nowrap}
+.latin b{font:normal .87em sans-serif;color:var(--amber)}
+#tram-landing button:hover,#tram-landing button:focus-visible{border-color:#ffe099;color:#ffeda3;background:linear-gradient(#181107,#534019 48%,#201508);text-shadow:0 0 13px #eaa44372}
+#tram-landing button:hover .bound,#tram-landing button:focus-visible .bound{background:var(--amber);color:#12241d;text-shadow:none}
+#tram-landing :focus-visible{outline:3px solid #fffedf;outline-offset:3px}
+#tram-landing button:active{transform:translateY(2px);background:#e8b966;color:#0b251b}
+.aboutlink{position:absolute;bottom:2.2%;left:50%;transform:translateX(-50%);font:normal 17px/1.1 Ticket;letter-spacing:.055em;padding:8px 13px;text-shadow:0 2px 4px #000;color:#ffeecb;text-decoration:none}
+.aboutlink:hover{text-decoration:underline}
+#about{margin:auto;max-width:840px;padding:58px 6vw 86px;outline:0}
+#about h2{font:normal 38px/1 Brush;margin:29px 0 15px}
+#about h3{font:normal 26px Blind;text-transform:uppercase;letter-spacing:.045em;color:var(--amber)}
+#about p{font:normal 18px/1.4 Ticket;color:#f2edda;margin:12px 0}
+#about .by{color:var(--amber);margin-bottom:33px}
+#about img{width:190px;background:white;padding:4px}
+#about a{color:#ffe7a6;text-underline-offset:3px}
+#credits{border-top:1px solid #beae7261}
+#credits p{font:normal 14px/1.55 system-ui}
+@media(max-width:760px){
+ .destinations{width:94vw;gap:7px;padding:10px;bottom:11%}
+ #tram-landing button{flex-direction:column;min-height:120px;padding:9px 1px}
+ #tram-landing .bound{flex-direction:row;flex:0 0 auto;order:0;border:0;font-size:clamp(17px,4.9vw,23px);padding:4px 0}
+ .bound i{width:22px;height:10px}
+ [data-tram-route=west] .bound i{order:-1}
+ .stops{padding:4px 0;gap:5px}
+ .stops [lang]{font-size:clamp(27px,8.1vw,43px);-webkit-text-stroke:.9px}
+ .latin{font-size:clamp(11.8px,3.67vw,18px)}
+ .screen h1{font-size:clamp(49px,12.8vw,82px);line-height:.88;white-space:normal}
+ .paint h1 span{display:block}
+ .paint{top:5%;gap:10px}
+ .zh{font-size:clamp(22px,6.8vw,36px)}
+ .view{object-position:50% 50%}
+ .aboutlink{bottom:3%}
+}
+@media(max-height:600px) and (min-width:761px){.destinations{bottom:12%;width:min(79vw,810px)}#tram-landing button{min-height:82px}.stops [lang]{font-size:34px}}
+@media(prefers-reduced-motion:no-preference){#tram-landing button:hover .stops{animation:slot .21s ease-out}@keyframes slot{0%{transform:translateY(2px)}100%{transform:none}}}
+
+@media(min-width:761px){
+ .view{object-position:58% 56%}
+ .paint{left:4.5%;top:7%;transform:rotate(-6deg);text-align:left;place-items:start}
+ .screen h1{font-size:clamp(76px,min(10.5vw,14.5vh),169px);line-height:.83;letter-spacing:-.06em}
+ .paint h1 span{display:block}
+ .paint h1 span+span{margin-left:.28em}
+ .zh{margin:0 0 .24em .67em;transform:rotate(2deg);font-size:clamp(33px,3.5vw,58px)}
+ .screen:before{background:linear-gradient(106deg,#041e12a1,transparent 52%),linear-gradient(transparent 52%,#080d08a3)}
+ .destinations{bottom:6.4%;left:auto;right:4%;transform:none;width:min(76vw,920px)}
+ .aboutlink{bottom:5.6%;left:4.4%;transform:none}
+}
+@media(max-width:760px){.paint{transform:rotate(-5deg);left:8%;place-items:start}.screen h1{text-align:left;font-size:15.7vw}.paint h1 span+span{margin-left:.22em}.zh{margin-left:.5em}.view{object-position:54% center}}
+ 
+#ride-name{letter-spacing:-.027em;word-spacing:.054em}
+#tram-landing button{font-weight:400}
+#tram-landing .stops [lang]{text-shadow:0 0 .17em #f8d76d2e}
+#tram-landing .destinations:before,#tram-landing .destinations:after{position:absolute;content:'';top:6px;width:6px;height:6px;background:linear-gradient(141deg,#deb974 36%,#493719 39% 53%,#bd9451 55%);border-radius:50%;border:1px solid #432708;box-shadow:0 1px #ffea9e8a}
+#tram-landing .destinations:before{left:6px}
+#tram-landing .destinations:after{right:6px}
+@media(min-width:761px){
+ .screen .paint{left:3.9%;top:6.6%}
+ .screen #ride-name{font-size:clamp(69px,min(9vw,13.7vh),181px)}
+ .screen .zh{font-size:clamp(28px,min(3vw,4.9vh),54px);letter-spacing:.205em}
+ .screen .destinations{bottom:6.2%;right:4.5%;width:min(76vw,930px)}
+ .screen .aboutlink{left:3%;bottom:6.2%}
+ .screen:before{background:radial-gradient(ellipse at 52% 48%,transparent 39%,#0f040638 80%),linear-gradient(122deg,#021b12aa,transparent 48%),linear-gradient(transparent 62%,#030f0894)}
+}
+@media(max-width:760px){.screen #ride-name{font-size:clamp(44px,min(15.4vw,8.9svh),79px);line-height:.86}.screen .paint{top:5.3%;left:7%}.screen:before{background:linear-gradient(#02140ccc,transparent 38%,transparent 54%,#0b0b04a6)}}
+@media(max-width:370px){.screen .destinations{padding:8px;gap:5px}.screen #ride-name{line-height:.91}.screen .latin{font-size:11.7px}.screen .stops [lang]{font-size:26px}}
+@media(max-height:540px){.screen{min-height:340px}.screen .paint{top:4%}.screen .zh{font-size:20px}.screen .destinations{bottom:14%;padding:8px}.screen .aboutlink{bottom:1.5%}.screen #ride-name{font-size:12.5vh}#tram-landing button{min-height:72px}.screen .stops [lang]{font-size:25px}}
+
+
+@media(min-width:761px){
+ .screen .paint{top:4.5%}
+ .screen #ride-name{font-size:clamp(64px,min(8.55vw,11.9vh),181px)}
+ .screen .aboutlink{font-size:18px}
+}
+@media(max-width:760px){.screen .destinations{width:95%;padding:8px}.screen .aboutlink{bottom:3.25%}.screen .latin{white-space:nowrap}}
+@media(min-width:761px) and (max-width:920px){.bound{font-size:16px}.latin{font-size:15px}}
+@media(min-width:761px) and (max-height:540px){.screen #ride-name{font-size:11vh}.screen .paint{top:3%}.screen .aboutlink{bottom:6%}}

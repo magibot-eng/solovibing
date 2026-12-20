@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hong Kong Tram Ride</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;background:#10161b;color:#fff9ea;font:14px system-ui;overflow:hidden}
+canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 56%,#050e182e)}
+main,aside{position:fixed;background:#111b1bee;color:inherit;border:1px solid #ffefd947;border-radius:22px;backdrop-filter:blur(14px);z-index:1;box-shadow:0 6px 38px #080c0e44}
+main{left:50%;top:56%;transform:translate(-50%,-50%);text-align:center;width:min(452px,94vw);padding:15px 17px}
+h1{font-size:clamp(15px,3.6vw,18px);letter-spacing:.005em;margin:12px 0 3px;font-weight:540}
+p{margin:0 0 14px;color:#d5d9d5;font-size:12.5px}
+fieldset{border:0;margin:0;padding:3px;background:#050c0c82;border-radius:18px;display:flex}
+label{flex:1;cursor:pointer;position:relative}
+input,legend{position:absolute;width:1px;height:1px;opacity:0}
+label span{display:block;padding:7px 5px;font-size:13px;border-radius:16px;color:#d3dbd8}
+label:hover span{background:#ffffff0d}
+input:checked+span{background:#3e504c;color:#fff7de}
+input:focus-visible+span,button:focus-visible{outline:2px solid #ffdb9d;outline-offset:3px}
+h1 span{color:#ffd28e;margin:0 6px}
+button{background:#f3d299;color:#1e231f;border:none;border-radius:30px;cursor:pointer;padding:9px 21px;font:600 14px system-ui}
+button:hover{background:#ffdfac}button:disabled{opacity:.82;cursor:progress}
+main:has(button:disabled){background:linear-gradient(117deg,#142421,#151e1e)}
+main:has(button:disabled) button{background:linear-gradient(115deg,#dfb77e,#ffe6be,#dfb77e);background-size:260%;animation:warm 2s ease-in-out infinite alternate}
+@keyframes warm{to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){main:has(button:disabled) button{animation:none}}
+
+aside{bottom:20px;left:20px;opacity:0;transition:opacity .7s;pointer-events:none;font-size:13px;padding:13px 19px}
+footer{position:fixed;bottom:8px;right:12px;color:#fff;font:11px system-ui;z-index:2;text-align:right;text-shadow:0 1px 3px #000}footer a{color:inherit}footer img{display:block;width:155px;background:#fffe;padding:2px;margin:4px 0 4px auto}
+body:has(main[hidden]) footer{opacity:.81;font-size:10px;max-width:350px}body:has(main[hidden]) footer img{width:106px}body:has(main[hidden]) footer .sample{display:none}
+@media(max-width:1030px){aside{top:12px;bottom:auto;max-width:93vw}}
+@media(max-width:540px){label span{font-size:12px;padding-inline:2px}main{padding:14px 10px}footer{max-width:93vw;font-size:9px}}
+</style><link rel="stylesheet" href="./tram-landing.css"><body class="tram-landing-visible">
+<main tabindex="-1">
+<fieldset hidden><legend>Direction</legend>
+<label><input type="radio" name="direction" value="east" checked><span>Eastbound　東行</span></label>
+<label><input type="radio" name="direction" value="west"><span>Westbound　西行</span></label>
+</fieldset>
+<div aria-live="polite"><h1>Ship Street <span>→</span> Paterson St 53E</h1><p>Wan Chai to Causeway Bay · via Luard Road 41E</p></div>
+<button disabled>Loading the street…</button>
+</main>
+<section id="tram-landing" aria-labelledby="ride-name">
+<div class="screen">
+ <img class="view" src="./night.webp" fetchpriority="high" alt="">
+ <div class="paint">
+  <div class="zh" lang="zh-Hant" aria-hidden="true">香港電車</div>
+  <h1 id="ride-name"><span>Hong Kong</span> <span>Tram Ride</span></h1>
+ </div>
+ <div class="destinations" role="group" aria-label="Choose a direction">
+  <button type="button" data-tram-route="east">
+   <span class="bound"><span>Eastbound</span><i aria-hidden="true"></i></span>
+   <span class="stops"><span lang="zh-Hant">銅鑼灣</span><span class="latin">Wan Chai <b aria-hidden="true">→</b> Causeway Bay</span></span>
+  </button>
+  <button type="button" data-tram-route="west">
+   <span class="bound"><span>Westbound</span><i aria-hidden="true"></i></span>
+   <span class="stops"><span lang="zh-Hant">灣仔</span><span class="latin">Causeway Bay <b aria-hidden="true">→</b> Wan Chai</span></span>
+  </button>
+ </div>
+ <a class="aboutlink" href="#about">About &amp; credits</a>
+</div>
+<div id="about" tabindex="-1">
+ <a href="#tram-landing" class="back">Back to the tram ↑</a>
+ <h2>Hong Kong Tram Ride</h2>
+ <p>Walk the upper deck of a double-decker tram at night. Both directions follow real tracks through reconstructed streets between Wan Chai and Causeway Bay.</p>
+ <p class="by">Built by Solo Vibing Studios</p>
+ <div id="credits">
+  <h3>Credits</h3>
+  <a target="_blank" rel="noopener" href="https://3d.map.gov.hk/"><img src="./logo.svg" alt="Lands Department"></a>
+  <p>Map and aerial photograph from <a target="_blank" rel="noopener" href="https://3d.map.gov.hk/download-api">Lands Department, 3d.map.gov.hk</a> · <a target="_blank" rel="noopener" href="https://data.gov.hk/en-data/dataset/hk-landsd-openmap-development-hkms-digital-b1k">iB1000 tram rails and road margins</a> · © Government of the Hong Kong Special Administrative Region and relevant organisations. Track data © <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (<a target="_blank" rel="noopener" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>).</p>
+  <p><a href="https://data.gov.hk/en-data/dataset/hk-hyd-plis-lamppostdata" target="_blank" rel="noopener">Highways Department lamp positions</a>. Street and stop data from <a target="_blank" rel="noopener" href="https://data.gov.hk/en-data/dataset/hk-td-tis_16-traffic-aids-drawings-v2">Transport Department</a> and <a target="_blank" rel="noopener" href="https://www.citybus.com.hk/">Citybus</a> via <a target="_blank" rel="noopener" href="https://data.gov.hk/en/terms-and-conditions">DATA.GOV.HK</a>.</p>
+  <p>Tram sounds from <a target="_blank" rel="noopener" href="https://freesound.org/people/soloan/sounds/632252/">soloan, Freesound 632252</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mechanical excerpts mixed to mono, trimmed, filtered, faded, resampled, normalised and retimed with variable level and stereo position.</p>
+ </div>
+</div>
+</section>
+<aside>WASD to walk　·　Drag or use arrows to look　·　M sound　·　N stop　·　R routes　·　H help</aside><script>
+const picks=[...document.querySelectorAll('input[name=direction]')]
+picks[+(location.search==='?west')].checked=true
+window.labels=()=>{
+ const w=picks[1].checked
+ document.querySelector('h1').innerHTML=w?'Paterson St 48W <span>→</span> Swatow St 58W':'Ship Street <span>→</span> Paterson St 53E'
+ document.querySelector('p').textContent=w?'Causeway Bay to Wan Chai · 6 stops':'Wan Chai to Causeway Bay · via Luard Road 41E'
+}
+labels()
+for(const el of picks)el.addEventListener('change',labels)
+const btn=document.querySelector('main button')
+window.stage=label=>{
+ if(window.failed)return
+ btn.textContent=label
+ clearTimeout(window.loadTimer)
+ window.loadTimer=setTimeout(()=>rideError('Timed out · '+label),35000)
+}
+window.rideError=error=>{
+ if(window.failed)return
+ window.failed=true;document.querySelector('fieldset').disabled=true;const broken=document.querySelector('canvas');if(broken)broken.style.visibility='hidden';clearTimeout(window.loadTimer)
+ document.querySelector('main').hidden=false
+ document.querySelector('p').textContent=String(error?.message||error).slice(0,100)
+ btn.disabled=false;btn.textContent='Retry ride';btn.onclick=()=>location.reload()
+ window.dispatchEvent(new Event('ridefailed'))
+}
+addEventListener('webglcontextlost',e=>{e.preventDefault();rideError('Graphics interrupted · Reload to reconnect')},true)
+addEventListener('error',e=>rideError(e.message))
+addEventListener('unhandledrejection',e=>rideError(e.reason))
+
+</script><script type="module" src="./tram-landing.js"></script></body></html>
