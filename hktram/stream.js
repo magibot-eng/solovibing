@@ -19,7 +19,7 @@ export async function probes(T,zone){
  }
 }
 export function stream(T,r,site){
- const live=new Map(),pending=new Map(),worker=new Worker('./decode.js')
+ const live=new Map(),pending=new Map(),worker=new Worker('./decode.js?v=3111r1')
  let west=false,origin=-4,queue=[],busy=false,firstLoad=true,evictions=0
  const required=(lo,hi,range)=>west?lo<origin+285&&hi>origin-range:lo<origin+range&&hi>origin-285
  worker.onmessage=({data})=>{const wait=pending.get(data.name);pending.delete(data.name);data.error?wait.reject(Error(data.name+' '+data.error)):wait.resolve(data)}

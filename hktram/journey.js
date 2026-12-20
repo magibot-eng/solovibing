@@ -3,7 +3,7 @@ import {shopGlass as glassWan} from './shopglass.js'
 import {buildMiddle} from './middle.js'
 import {middleGlass} from './middleGlass.js'
 import {lines} from './route.js'
-import {stream,frame,probes} from './stream.js'
+import {stream,frame,probes} from './stream.js?v=3111r1'
 export async function network(T,scene,r,selected){
  const wan=new T.Scene(),bay=new T.Scene(),world=new T.Group(),site=new T.Group()
  world.add(site);scene.add(world)
