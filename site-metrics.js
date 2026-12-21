@@ -1,6 +1,5 @@
-/* Anonymous-to-the-studio, consent-gated GA4 instrumentation.
- * Empty until a Solo Vibing web stream is verified. No requests while unset. */
-const id = '';
+/* Solo Vibing GA4. No Google tag or cookies before opt-in. */
+const id = 'G-0LT07RZXK6';
 if (/^G-[A-Z0-9]+$/.test(id)) {
   const key = 'solo_analytics_preference_v1';
   const known = new Set(['project_click','ride_select','ride_start','ride_complete','ride_load_error']);
@@ -55,6 +54,11 @@ if (/^G-[A-Z0-9]+$/.test(id)) {
       if (choice === 'off') {
         window['ga-disable-' + id] = true;
         gtag?.('consent','update',{analytics_storage:'denied'});
+        const cookieNames = ['_ga','_ga_' + id.slice(2)];
+        for (const name of cookieNames) {
+          document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+          document.cookie = name + '=; Max-Age=0; Path=/; Domain=solovibing.com; SameSite=Lax; Secure';
+        }
       } else {
         window['ga-disable-' + id] = false;
         if (configured) gtag?.('consent','update',{analytics_storage:'granted'});
