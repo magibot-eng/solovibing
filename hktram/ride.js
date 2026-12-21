@@ -1,4 +1,4 @@
-import {ridePanel} from './panel.js'
+import {ridePanel} from './panel.js?v=3120'
 import {horizon} from './horizon.js'
 import {furnishings} from './furniture.js'
 import {network} from './journey.js?v=3111r1'
@@ -18,12 +18,28 @@ sun.position.set(-3,6,-2)
 scene.add(sun,new T.HemisphereLight(0xe6f0ff,0xa2a9b3,1.36))
 const canvas=r.domElement,btn=document.querySelector('main button'),info=document.querySelector('aside'),help=info.textContent
 document.body.append(canvas)
+// Choose once at boarding so rotating the screen never changes seats.
+const seated=matchMedia('(pointer: coarse)').matches
+const seat={x:-.686,z:.47,h:1.226,pitch:-.067}
+// The pixel-ratio change briefly resizes the intrinsic canvas. Keep that
+// from enlarging the mobile layout viewport or displacing the menu.
+if(seated){
+ canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%'
+ info.style.maxWidth='calc(100vw - 86px)'
+}
 function size(){
- camera.aspect=innerWidth/innerHeight
+ const w=seated?document.documentElement.clientWidth:innerWidth
+ const h=seated?document.documentElement.clientHeight:innerHeight
+ camera.aspect=w/h
  camera.fov=Math.max(55,Math.min(75,2*Math.atan(1.02/camera.aspect)*180/Math.PI))
+ if(seated){
+   // Relax the portrait crop, then limit stretching at either end of the frame.
+   const a=camera.aspect, lens=Math.min(1.22,1.34/a,Math.max(.54,.595/a))
+   camera.fov=2*Math.atan(lens)*180/Math.PI
+ }
  camera.updateProjectionMatrix()
- r.setPixelRatio(Math.min(devicePixelRatio,Math.sqrt(1350000/(innerWidth*innerHeight))))
- r.setSize(innerWidth,innerHeight)
+ r.setPixelRatio(Math.min(devicePixelRatio,Math.sqrt(1350000/(w*h))))
+ r.setSize(w,h,!seated)
 }
 size();addEventListener('resize',size)
 const net=await network(T,scene,r,()=>document.querySelector("input[value=west]").checked)
@@ -86,7 +102,7 @@ function hint(s=help){clearTimeout(timeout);info.textContent=s;info.style.opacit
 const menu=document.querySelector('main'),directions=[...document.querySelectorAll('input[name=direction]')]
 let west=net.initial,arrived=false
 canvas.tabIndex=0
-canvas.setAttribute('aria-label','Upper deck · drag to look around')
+canvas.setAttribute('aria-label',seated?'Upper deck · swipe left or right to turn':'Upper deck · drag to look around')
 const fingers=new Map()
 let glide=0
 function stopInput(){
@@ -99,7 +115,7 @@ function endSession(){
  active=false;waiting=false;stopInput();audio?.dispose();audio=null
  clearTimeout(timeout);info.style.opacity=0;menu.hidden=false
 }
-const controls=ridePanel({canvas,stopInput,leave:returnToBoarding,
+const controls=ridePanel({seated,canvas,stopInput,leave:returnToBoarding,
  reverse:()=>{endSession();window.tramReverse(west)},
  adjust:(value,mute)=>{muted=mute;audio?.setLevel(value);silence()}
 })
@@ -134,7 +150,7 @@ async function choose(){
  }
  west=target
  notice='';nextCue=0
- x=0;z=.94;yaw=0;pitch=-.14;d=0;t=0;step=0;walking=0;vx=0;vz=0;drag=false;arrived=false
+ x=seated?seat.x:0;z=seated?seat.z:.94;yaw=0;pitch=seated?seat.pitch:-.14;d=0;t=0;step=0;walking=0;vx=0;vz=0;drag=false;arrived=false
  render()
  await new Promise(resolve=>requestAnimationFrame(resolve))
  if(id===epoch){
@@ -155,7 +171,7 @@ btn.onclick=()=>{
  if(active||btn.disabled||west!==directions[1].checked)return
  window.tramAutoBoard=false
  menu.hidden=true
- hint(west?'Departing Paterson Street 48W · Next 50W Canal Road West':'Ship Street · Next 41E Luard Road　·　H controls')
+ hint(west?'Departing Paterson Street 48W · Next 50W Canal Road West':seated?'Ship Street · Next 41E Luard Road':'Ship Street · Next 41E Luard Road　·　H controls')
  last=performance.now();active=true;controls.openRide()
  try{audio=startAudio(west,muted,controls.level)}catch(e){hint('Sound unavailable · H controls')}
 }
@@ -184,7 +200,12 @@ addEventListener('keydown',e=>{
 })
 addEventListener('keyup',e=>keys.delete(e.code))
 addEventListener('blur',stopInput)
+// A second contact cancels the gesture, even if it lands on the menu.
+if(seated)addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||fingers.size)stopInput()
+},true)
 canvas.onpointerdown=e=>{
+ if(seated&&!e.isPrimary)return
  if(!active||arrived||controls.open||e.button!==0)return
  canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId)
  fingers.set(e.pointerId,[e.clientX,e.clientY]);drag=true
@@ -199,13 +220,17 @@ canvas.onpointermove=e=>{
  if(!from)return
  const dx=e.clientX-from[0],dy=e.clientY-from[1]
  fingers.set(e.pointerId,[e.clientX,e.clientY])
+ if(seated){
+   yaw-=dx*Math.PI/(1.65*canvas.clientWidth)
+   return
+ }
  if(fingers.size>1){glide=clamp(glide+dy*.006,-.28,.28);return}
  const speed=e.pointerType==='touch'?.005:.003
  yaw-=dx*speed;pitch=clamp(pitch-dy*speed,-1.45,1.45)
 }
 const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
 const middleLights=furnishings.filter(a=>a[0]==="lamp").map(a=>[a[1],Math.sign(a[2])])
-function render(h=1.38,f=camera.fov){
+function render(h=seated?seat.h:1.38,f=camera.fov){
  // The stationary vehicle settles. Keep controls, walking, audio and dwell time live.
  const vibration=T.MathUtils.smoothstep(lines[+west].state(t).speed,0,1.05)
  camera.position.set(x+vibration*.006*Math.sin(t*2.2)+walking*.009*Math.sin(step),h+vibration*.002*Math.sin(t*7)+walking*.012*Math.cos(step*2),z)
@@ -234,6 +259,7 @@ function render(h=1.38,f=camera.fov){
 }
 function advance(dt){
  yaw+=axis('ArrowLeft','ArrowRight')*dt*1.25
+ if(!seated){
  pitch=clamp(pitch+axis('ArrowUp','ArrowDown')*dt,-1.45,1.45)
  const a=axis('KeyD','KeyA'),b=axis('KeyS','KeyW'),k=1.12/Math.max(1,Math.hypot(a,b)),u=1-Math.exp(-dt*15)
  vx+=((a*Math.cos(yaw)+b*Math.sin(yaw))*k-vx)*u
@@ -242,6 +268,7 @@ function advance(dt){
  const move=Math.hypot(x-X,z-Z)
  walking+=(Math.min(1,move/Math.max(.001,dt))-walking)*u
  step+=move*5;x=X;z=Z
+ }
  t+=dt
  const state=lines[+west].state(t)
  d=state.d
@@ -254,7 +281,7 @@ function advance(dt){
  arrived=state.arrived
 }
 let waiting=false
-window.tramDiagnostics=()=>({direction:west?'west':'east',axis:outside.userData.station,yaw,eyeZ:z,heading:outside.rotation.y,distance:d,time:t,phase:waiting?'buffering':!active?'boarding':arrived?'arrived':'riding',textures:r.info.memory.textures,geometry:r.info.memory.geometries,calls:r.info.render.calls,triangles:r.info.render.triangles,...net.stats()})
+window.tramDiagnostics=()=>({direction:west?'west':'east',axis:outside.userData.station,seated,eyeX:x,eyeHeight:camera.position.y,pitch,fov:camera.fov,yaw,eyeZ:z,heading:outside.rotation.y,distance:d,time:t,phase:waiting?'buffering':!active?'boarding':arrived?'arrived':'riding',textures:r.info.memory.textures,geometry:r.info.memory.geometries,calls:r.info.render.calls,triangles:r.info.render.triangles,...net.stats()})
 addEventListener('ridefailed',()=>{controls.dismiss();stopInput();active=false;audio?.dispose();audio=null;info.style.opacity=0})
 let last=performance.now()
 function loop(now){

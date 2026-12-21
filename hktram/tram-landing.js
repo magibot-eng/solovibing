@@ -47,9 +47,11 @@ function startRoute(value){
   }
   started = true;
   window.stage('Opening tram…');
-  import('./ride.js?v=3111r1').catch(window.rideError);
+  import('./ride.js?v=3120').catch(window.rideError);
 }
 window.tramReverse = west => startRoute(west?'east':'west');
 addEventListener('visibilitychange', () => {
   if (!document.hidden && window.tramAutoBoard && !board.disabled && !window.failed && landing.hidden) board.click();
 });
+
+if(matchMedia('(pointer: coarse)').matches)document.querySelector('#deck-intro').textContent='Ride on'
