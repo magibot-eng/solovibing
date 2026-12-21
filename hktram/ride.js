@@ -1,4 +1,4 @@
-import {ridePanel} from './panel.js?v=3120'
+import {ridePanel} from './panel.js?v=3120&check=7d98f15'
 import {horizon} from './horizon.js'
 import {furnishings} from './furniture.js'
 import {network} from './journey.js?v=3111r1'
