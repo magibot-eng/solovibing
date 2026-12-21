@@ -47,7 +47,7 @@ function startRoute(value){
   }
   started = true;
   window.stage('Opening tram…');
-  import('./ride.js?v=3120r1').catch(window.rideError);
+  import('./ride.js?v=3122-a29c0bc8').catch(window.rideError);
 }
 window.tramReverse = west => startRoute(west?'east':'west');
 addEventListener('visibilitychange', () => {
