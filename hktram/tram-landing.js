@@ -31,6 +31,7 @@ function unlockAudio() {
 landing.addEventListener('click', event => {
   const target = event.target.closest('button[data-tram-route]');
   if (!event.isTrusted || !target || landing.hidden) return;
+  window.soloMetrics?.('ride_select',target.dataset.tramRoute);
   startRoute(target.dataset.tramRoute)
 });
 function startRoute(value){
@@ -47,7 +48,7 @@ function startRoute(value){
   }
   started = true;
   window.stage('Opening tram…');
-  import('./ride.js?v=3122-a29c0bc8').catch(window.rideError);
+  import('./ride.js?v=3122-funnel1').catch(window.rideError);
 }
 window.tramReverse = west => startRoute(west?'east':'west');
 addEventListener('visibilitychange', () => {

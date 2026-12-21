@@ -172,6 +172,7 @@ btn.onclick=()=>{
  window.tramAutoBoard=false
  menu.hidden=true
  hint(west?'Departing Paterson Street 48W · Next 50W Canal Road West':seated?'Ship Street · Next 41E Luard Road':'Ship Street · Next 41E Luard Road　·　H controls')
+ movementReported=false
  last=performance.now();active=true;controls.openRide()
  try{audio=startAudio(west,muted,controls.level)}catch(e){hint('Sound unavailable · H controls')}
 }
@@ -272,15 +273,20 @@ function advance(dt){
  t+=dt
  const state=lines[+west].state(t)
  d=state.d
+ if(!movementReported && state.speed>0.12){
+  movementReported=true
+  window.soloMetrics?.('ride_start',west?'west':'east')
+ }
  audio?.update(d,z,state.speed,x,yaw,state.bend)
  if(t>4)cues(state)
  if(state.arrived&&!arrived){
   clearTimeout(timeout);info.style.opacity=0
   controls.finish(west,state.stop)
+  window.soloMetrics?.('ride_complete',west?'west':'east')
  }
  arrived=state.arrived
 }
-let waiting=false
+let waiting=false, movementReported=false
 window.tramDiagnostics=()=>({direction:west?'west':'east',axis:outside.userData.station,seated,eyeX:x,eyeHeight:camera.position.y,pitch,fov:camera.fov,yaw,eyeZ:z,heading:outside.rotation.y,distance:d,time:t,phase:waiting?'buffering':!active?'boarding':arrived?'arrived':'riding',textures:r.info.memory.textures,geometry:r.info.memory.geometries,calls:r.info.render.calls,triangles:r.info.render.triangles,...net.stats()})
 addEventListener('ridefailed',()=>{controls.dismiss();stopInput();active=false;audio?.dispose();audio=null;info.style.opacity=0})
 let last=performance.now()
