@@ -29,6 +29,14 @@
    #navigation>.project-route:is(:hover,:focus-visible){color:var(--cyan);padding-left:12px}
    #navigation>.project-route span{font:21px Outfit,sans-serif;color:var(--accent)}
    #navigation [hidden]{display:none!important}
+   #tram-pick{display:block;color:#fff3df;text-decoration:none;min-width:0}
+   #tram-pick img{display:block;width:100%;height:auto;aspect-ratio:2.55;object-fit:cover;object-position:50% 54%}
+   #tram-pick .cartridge-copy{padding-block:12px 4px}
+   #tram-pick strong{font-size:clamp(21px,5.7vw,25px)}
+   #tram-pick p{margin-top:6px}
+   #tram-pick .ride-action{display:inline-flex;align-items:center;gap:8px;margin-top:9px;color:var(--cyan);font:700 16px/1.25 var(--display)}
+   #tram-pick:is(:hover,:focus-visible) strong{color:var(--coral)}
+   #tram-pick:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
   </style>
   <script type="module" src="/site-metrics-v3.js"></script>
 </head>
@@ -87,6 +95,29 @@
 </dialog>
 <dialog id="panel" aria-labelledby="panel-title"><div class="dialog-top"><span class="eyebrow" id="panel-kicker"></span><button id="panel-close" aria-label="Close panel">✕</button></div><div class="panel-content"><h2 id="panel-title" tabindex="-1"></h2><div id="panel-body"></div></div><div class="dialog-bottom"><button id="panel-back">Back to courtyard ↗</button></div></dialog>
 <dialog id="cartridge-browser" class="cartridge-browser" aria-label="Studio and project cartridges" tabindex="-1"><button id="cartridge-browser-close" aria-label="Close cartridge browser">✕</button><div id="cartridge-list" class="cartridge-list"></div><span id="cartridge-live" class="sr-only" aria-live="polite"></span></dialog>
+<template id="tram-feature">
+ <a id="tram-pick" href="/hktram/">
+  <img src="/hktram/night.webp" alt="View from the upper deck at Luard Road tram stop" width="800" height="314">
+  <div class="cartridge-copy">
+   <strong>Hong Kong Tram Ride</strong>
+   <p>Ride the upper deck through the night between Wan Chai and Causeway Bay.</p>
+   <span class="ride-action">Board the tram <span aria-hidden="true">↗</span></span>
+  </div>
+ </a>
+</template>
+<script type="module">
+ // Work and the courtyard console rebuild this list on each open.
+ const list = document.getElementById('cartridge-list');
+ const feature = document.getElementById('tram-feature').content.firstElementChild;
+ feature.addEventListener('click', () => window.soloMetrics?.('project_click'));
+ new MutationObserver(() => {
+   const first = list.querySelector('.cartridge-section .cartridge-item');
+   if (!first || list.contains(feature)) return;
+   first.before(feature);
+   list.scrollTop = 0;
+   if (first.contains(document.activeElement)) feature.focus({preventScroll:true});
+ }).observe(list, {childList:true});
+</script>
 <dialog id="collection" aria-labelledby="collection-title"><div class="collection-top"><h2 id="collection-title" tabindex="-1">Little discoveries.</h2><button id="collection-close" aria-label="Close collection">✕</button></div><p id="collection-count"></p><ul id="collection-list"></ul><p id="collection-note"></p></dialog>
 <dialog id="arie-dialogue" aria-label="Arie · Site bot">
  <div class="arie-top"><span class="arie-name"><span class="arie-face" aria-hidden="true"></span>Arie <small>Site bot</small></span><button id="arie-close" aria-label="Close conversation">✕</button></div>
